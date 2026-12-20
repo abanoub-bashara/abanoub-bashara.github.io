@@ -21,3 +21,35 @@
 }
 @media(max-width:360px){.fish-photos,.extra-gallery{grid-template-columns:1fr}.course-group li{grid-template-columns:76px minmax(0,1fr)}.fish-flow{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
 @media(hover:none){.fish-cover:hover .hoverphoto{opacity:0}.fish-cover:hover .coverwire{opacity:1}.media:hover img{filter:grayscale(1)}.media.original img{filter:none}.art:hover svg{transform:none}.project:hover h3{color:inherit}}
+
+/* Canadian Waterpower Week */
+.fish-award{align-items:center;padding-bottom:0}
+.fish-award h2{text-wrap:balance}
+.fish-award-photos{
+  grid-template-columns:66fr 67fr 75fr;
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:clamp(6px,.7vw,10px);
+  aspect-ratio:2.13;
+  width:100%;
+}
+.fish-award-photos .fish-photo{position:relative;min-height:0;cursor:zoom-in}
+.fish-award-photos .fish-photo:nth-child(-n+2){grid-row:span 2}
+.fish-award-photos img{height:100%;object-fit:cover;aspect-ratio:auto}
+.fish-award-photos span{
+  position:absolute;bottom:7px;right:7px;margin:0;
+  display:grid;place-items:center;width:25px;height:25px;
+  color:#fff;background:#080808c9;font-size:15px;
+}
+.fish-award-photos button:is(:hover,:focus-visible) span{background:var(--accent);color:#080808}
+#fishPhotoNav:not([hidden]){display:flex;align-items:center;justify-content:center;gap:18px;padding-top:12px}
+#fishLightboxImage{height:clamp(120px,90dvh - 166px,76dvh)}
+#fishClose{white-space:nowrap}
+@media(max-width:760px){
+  .fish-award{margin-bottom:0}
+  .fish-award h2{text-wrap:pretty}
+}
+@media(max-width:540px){
+  .fish-award-photos{grid-template: auto auto / repeat(2,minmax(0,1fr));aspect-ratio:auto;gap:8px}
+  .fish-award-photos .fish-photo{aspect-ratio:3/2;width:100%}
+  .fish-award-photos .fish-photo:nth-child(-n+2){grid-row:auto;aspect-ratio:2/3}
+}
