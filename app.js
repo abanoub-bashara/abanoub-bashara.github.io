@@ -3,13 +3,13 @@ const projects=[{"id":"omni","name":"3-wheel omnidirectional robot","org":"PERSO
 const $=s=>document.querySelector(s);let filter='all',layout='grid',light=false,accent='#dca16b';const colors=['#dca16b','#a9ba98','#8caccd','#d66a62','#e0ded7'];
 const wix='https://static.wixstatic.com/media/';
 const media={"omni":[["26dbc6_bf074d0b0a9e4c3896298009cdd7f4db~mv2.png","ROBOT PROJECT IMAGE"],["26dbc6_a98893d56f524137ab6d8532cadf07c4~mv2.jpg","PROJECT OVERVIEW"],["26dbc6_d12530eb9dc24fcfa0494e340152498bf002.jpg","NAV2 / AMCL DEMO STILL"],["26dbc6_7e701438451c45df912442a43dd98d5af002.jpg","SLAM DEMO STILL"]],"plane":[["26dbc6_6504a929e06646f199b3bf4fb95c405b~mv2.jpg","FIRST COMPLETE CAD MODEL"],["26dbc6_88dedb26513a4a3bb907ffbd4ebe4f76~mv2.jpg","THIRD MODEL PRINTING"],["26dbc6_45ad49ec3e1d43c58e280108de0c8ecc~mv2.jpg","AIRFOIL SIDEVIEW"],["26dbc6_04b57759129c41dea5cd7336e678f2c0~mv2.jpg","CENTER OF MASS CHECK"]],"pcb":[["26dbc6_304f7892dd504173b35188fae07e254a~mv2.jpg","PROJECT OVERVIEW"],["26dbc6_eeab4d33dd5e4d938c94ba69a2e8ceb5~mv2.jpg","PROJECT IMAGE 01"],["26dbc6_2a4e1cd689454a5099e87a714a0df1a3~mv2.jpg","PROJECT IMAGE 02"],["26dbc6_167199b6ed014575906aaf9a5a205d8d~mv2.jpg","PROJECT IMAGE 03"]],"mail":[["26dbc6_a76f1a68d37c461b8e7fda4607f74baf~mv2.jpeg","PROJECT IMAGE 01"],["26dbc6_b80ab458ba56415880442357b2a3fa47f003.jpg","PROJECT IMAGE 02"]],"pneumonia":[["26dbc6_cbd49bc200754f559e2b4660775bf874~mv2.jpg","ORIGINAL PROJECT COVER"]]};
-const fishImages={"blue-bench":"assets/fish-blue-bench.webp","white-bench":"assets/fish-white-bench.webp","fish":"assets/media-8fe39261fe58.webp","actuation":"assets/media-379df7a14e62.webp","cartridge":"assets/media-38059c63bfe0.webp","tail-bench":"assets/media-0b0b83046920.webp","tail-pool":"assets/media-8cc77493d1f3.webp","spool-platform":"assets/media-fccfb0a30d00.webp","linear-platform":"assets/media-13dab1beda06.webp","spool-body":"assets/media-177d77c8c59b.webp","linear-stage":"assets/media-93689fbceb03.webp","cartridge-section":"assets/media-2cf882d05b6e.webp","fish-body":"assets/media-4f2485455fd6.webp","pool-immersion":"assets/media-48637e6e4395.webp"};
+const fishImages={"blue-bench":"assets/fish-blue-bench.webp","white-bench":"assets/fish-white-bench.webp","fish":"assets/fish-body-profile.webp","actuation":"assets/media-379df7a14e62.webp","cartridge":"assets/media-38059c63bfe0.webp","tail-bench":"assets/media-0b0b83046920.webp","tail-pool":"assets/media-8cc77493d1f3.webp","spool-platform":"assets/media-fccfb0a30d00.webp","linear-platform":"assets/media-13dab1beda06.webp","spool-body":"assets/media-177d77c8c59b.webp","linear-stage":"assets/media-93689fbceb03.webp","cartridge-section":"assets/media-2cf882d05b6e.webp","fish-body":"assets/media-4f2485455fd6.webp","pool-immersion":"assets/media-48637e6e4395.webp"};
 
 const fishVideo="assets/media-498fd1b36209.mp4";
 
 const fishModelInfo={fish:['Fish body assembly','fish-body','Body assembly in the supplied STEP; the full tail is visible in the original CAD render.'],actuation:['Linear actuation platform','linear-stage','Lead-screw drive, anti-rotation carriage, guide rail and push-rod load path.'],cartridge:['Rod-seal cartridge','cartridge-section','Original cartridge section view shows the pressure-boundary arrangement.']};
-const fishDefaults={fish:{yaw:.36,pitch:.52,zoom:1},actuation:{yaw:.82,pitch:.42,zoom:1},cartridge:{yaw:.65,pitch:.18,zoom:1.05}};
-function fishCover(){return `<div class="art fish-cover"><img class="coverwire" src="${fishImages.fish}" alt="Actual STEP-derived wireframe of the fish body"/><img class="hoverphoto" src="${fishImages['fish-body']}" alt="Original CAD rendering of the fish with continuum tail"/><span class="media-caption mono">CAD / TDCR BODY — HOVER FOR ORIGINAL RENDER</span></div>`}
+const fishDefaults={fish:{yaw:0,pitch:.221,zoom:.93},actuation:{yaw:.82,pitch:.42,zoom:1},cartridge:{yaw:.65,pitch:.18,zoom:1.05}};
+function fishCover(){return `<div class="art fish-cover"><img class="coverwire" src="${fishImages.fish}" alt="Side view of the robotic fish body and internal drive mechanisms"/><img class="hoverphoto" src="${fishImages['fish-body']}" alt="Original CAD rendering of the fish with continuum tail"/><span class="media-caption mono">CAD / TDCR BODY — HOVER FOR ORIGINAL RENDER</span></div>`}
 function fishPhoto(id,label){return `<button class="fish-photo" data-fish-photo="${id}" data-caption="${label}"><img loading="lazy" src="${fishImages[id]}" alt="${label}"/><span>${label} / EXPAND ↗</span></button>`}
 function fishAward(){
   const photos=[
@@ -81,7 +81,7 @@ ${fishAward()}
     <button id="fishNext" class="filter" aria-label="Next photo">NEXT →</button>
   </div>
 </dialog></article>`}
-let fishCleanup=null;
+let fishCleanup=null, drawFishBody=null;
 function initFish(){
 const canvas=document.getElementById('fishCanvas'),ctx=canvas.getContext('2d'),orig=document.getElementById('fishOriginal'),hint=document.getElementById('fishHint');
 let model='fish',mode='wire',yaw=fishDefaults.fish.yaw,pitch=fishDefaults.fish.pitch,zoom=fishDefaults.fish.zoom,drag=null,frame=0;const controls=document.querySelector('.fish-page');
@@ -94,6 +94,11 @@ function draw(){
   canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.fillStyle='#080808'; ctx.fillRect(0,0,w,h);
+  if(model==='fish'){
+    if(!drawFishBody)drawFishBody=buildFishWire(fishMeshes.fish);
+    drawFishBody(ctx,w,h,yaw,pitch,zoom);
+    return;
+  }
   const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,minD=Infinity,maxD=-Infinity;
   const projected=[];
