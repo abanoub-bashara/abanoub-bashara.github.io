@@ -61,6 +61,42 @@ function buildFishWire(lines) {
     layer(0,driveStart,true),
     layer(flangeStart,lines.length,true)
   ];
+  return buildWireRenderer(layers);
+}
+
+// Lightweight display surface. The 16-bit data contains a vertex count,
+// normalized XYZ coordinates in viewing order, then indexed triangles.
+function buildUmeWire(buffer) {
+  const count=new DataView(buffer).getUint16(0,true);
+  const pts=Float32Array.from(new Int16Array(buffer,2,3*count));
+  const faces=new Uint16Array(buffer,2+6*count);
+  const map=new Map(),edges=[];
+  function connect(a,b,c){
+    if(a>b){const tmp=a;a=b;b=tmp}
+    const key=a*count+b, k=map.get(key);
+    if(k===undefined){
+      map.set(key,edges.length);
+      edges.push(a,b,c,-1,1);
+      return;
+    }
+    const p=3*a,q=3*b,s=3*edges[k+2],t=3*c;
+    const dx=pts[q]-pts[p],dy=pts[q+1]-pts[p+1],dz=pts[q+2]-pts[p+2];
+    const x=pts[s]-pts[p],y=pts[s+1]-pts[p+1],z=pts[s+2]-pts[p+2];
+    const u=pts[t]-pts[p],v=pts[t+1]-pts[p+1],w=pts[t+2]-pts[p+2];
+    const nx=dy*z-dz*y,ny=dz*x-dx*z,nz=dx*y-dy*x;
+    const mx=dy*w-dz*v,my=dz*u-dx*w,mz=dx*v-dy*u;
+    const len=Math.sqrt((nx*nx+ny*ny+nz*nz)*(mx*mx+my*my+mz*mz));
+    edges[k+3]=c;
+    edges[k+4]=(nx*mx+ny*my+nz*mz)>-.64*len?1:0;
+  }
+  for(let i=0;i<faces.length;i+=3){
+    const a=faces[i],b=faces[i+1],c=faces[i+2];
+    connect(a,b,c);connect(b,c,a);connect(c,a,b);
+  }
+  return buildWireRenderer([{pts,view:new Float32Array(pts.length),faces,edges:Int32Array.from(edges),outer:true}],true);
+}
+
+function buildWireRenderer(layers,exo=false){
   let depth=new Float32Array(0);
   function draw(ctx,width,height,yaw,pitch,zoom){
     const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
@@ -118,6 +154,8 @@ function buildFishWire(lines) {
       const x=v[a],y=v[a+1],z=v[a+2],dx=v[b]-x,dy=v[b+1]-y,dz=v[b+2]-z;
       const contour=d>=0 && (dx*(v[c+1]-y)-dy*(v[c]-x))*(dx*(v[d+1]-y)-dy*(v[d]-x))>0;
       if(!contour&&!edges[i+4])continue;
+      // Quiet short bevels and small perforations at the default exoskeleton scale.
+      if(exo&&!contour&&dx*dx+dy*dy+dz*dz<5.3)continue;
       const length=Math.sqrt(dx*dx+dy*dy);
       if(length<(outer ? .04 : 1.7))continue;
       if((x<0&&v[b]<0)||(y<0&&v[b+1]<0)||(x>=w&&v[b]>=w)||(y>=h&&v[b+1]>=h))continue;
@@ -141,9 +179,9 @@ function buildFishWire(lines) {
       }
     }
     ctx.lineCap='round';ctx.lineJoin='round';
-    ctx.lineWidth=.8;ctx.strokeStyle='rgba(231,231,224,.125)';ctx.stroke(ghost);
-    ctx.lineWidth=outer ? .95 : .84;ctx.strokeStyle=outer?'#b5b5b1':'#767672';ctx.stroke(paths[0]);
-    ctx.lineWidth=outer?1.25:1;ctx.strokeStyle=outer?'#eaeae5':'#a2a29f';ctx.stroke(paths[1]);
+    ctx.lineWidth=.8;ctx.strokeStyle=exo?'rgba(231,231,224,.18)':'rgba(231,231,224,.125)';ctx.stroke(ghost);
+    ctx.lineWidth=exo ? .84 : outer ? .95 : .84;ctx.strokeStyle=outer?'#b5b5b1':'#767672';ctx.stroke(paths[0]);
+    ctx.lineWidth=exo ? 1.08 : outer?1.25:1;ctx.strokeStyle=outer?'#eaeae5':'#a2a29f';ctx.stroke(paths[1]);
   }
   return draw;
 }

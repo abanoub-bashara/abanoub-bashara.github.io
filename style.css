@@ -54,12 +54,9 @@
   .fish-award-photos .fish-photo:nth-child(-n+2){grid-row:auto;aspect-ratio:2/3}
 }
 
-/* Compact entries for projects in progress */
-.grid .project.progress-card{display:block;padding-bottom:26px}
-.progress-card .meta{align-items:center}
-.progress-card .meta span:last-child{font-size:18px;line-height:1}
-.progress-card h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:24px 0 8px}
-.progress-card h3 span{font:normal 16px/1.35 Arial,Helvetica,sans-serif;letter-spacing:normal;color:var(--ink)}
-.progress-card p{margin:0}
-.progress-page .eyebrow{margin-top:30px}
-.progress-page .next{margin-top:48px}
+/* Opaque exterior views and the static fallback for an interactive model. */
+.extra-stage>img{display:block;width:100%;height:100%;object-fit:contain}
+#axiboImage{transition:transform .2s}
+.fish-controls[hidden]{display:none}
+.project .meta{text-transform:uppercase;flex-wrap:wrap;gap:5px 12px}
+@media(prefers-reduced-motion:reduce){#axiboImage{transition:none}}
