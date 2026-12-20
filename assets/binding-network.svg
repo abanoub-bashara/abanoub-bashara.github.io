@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 400" stroke="#e6e6e1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <title>Two-branch drug–target binding model</title>
+  <desc>A 1024-bit molecular fingerprint and a protein sequence processed by parallel 3, 7 and 11 residue kernels feed a shared prediction head. Circles represent groups of units.</desc>
+  <defs>
+    <pattern id="bits" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 8 V0 H8" stroke="#999994" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="row" width="9" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 0 V18" stroke="#c8c8c4" stroke-width="1.9"/>
+    </pattern>
+    <g id="unit" fill="#0b0b0b">
+      <path d="M0 -6 4 -5 A6 6 0 0 1 4 7 L0 6"/>
+      <circle r="6"/>
+    </g>
+    <g id="encoder">
+      <use xlink:href="#unit" y="-44"/><use xlink:href="#unit" y="-22"/>
+      <use xlink:href="#unit"/><use xlink:href="#unit" y="22"/><use xlink:href="#unit" y="44"/>
+    </g>
+    <g id="fusion">
+      <use xlink:href="#unit" y="-66"/><use xlink:href="#encoder"/><use xlink:href="#unit" y="66"/>
+    </g>
+    <g id="bank" transform="skewY(-13)">
+      <path d="M0 0 10 -6 H118 L108 0 M108 0 118 -6 V12 L108 18" fill="#101010"/>
+      <rect width="108" height="18" fill="url(#row)" stroke="#91918d"/>
+    </g>
+  </defs>
+  <!-- The upper branch compresses a 32 by 32 bit fingerprint. -->
+  <g transform="translate(46 46) skewY(-15) scale(.37 .45)">
+    <rect width="256" height="256" fill="url(#bits)" stroke-width="3.6"/>
+    <path d="M0 256 19 273 H275 V17 L256 0 M256 256 275 273" stroke-width="3"/>
+  </g>
+  <g stroke="#959590" stroke-width="1.05">
+    <path d="M148 29 205 45 M148 29 205 177 M148 144 205 45 M148 144 205 177 M148 86 205 67 M148 86 205 155 M148 86 205 111"/>
+    <path d="M205 45 335 93 M205 45 335 115 M205 45 335 137 M205 45 335 159 M205 45 335 181"/>
+    <path d="M205 67 335 93 M205 67 335 115 M205 67 335 137 M205 67 335 159 M205 67 335 181"/>
+    <path d="M205 89 335 93 M205 89 335 115 M205 89 335 137 M205 89 335 159 M205 89 335 181"/>
+    <path d="M205 111 335 93 M205 111 335 115 M205 111 335 137 M205 111 335 159 M205 111 335 181"/>
+    <path d="M205 133 335 93 M205 133 335 115 M205 133 335 137 M205 133 335 159 M205 133 335 181"/>
+    <path d="M205 155 335 93 M205 155 335 115 M205 155 335 137 M205 155 335 159 M205 155 335 181"/>
+    <path d="M205 177 335 93 M205 177 335 115 M205 177 335 137 M205 177 335 159 M205 177 335 181"/>
+    <path d="M335 93 462 159 M335 93 462 181 M335 93 462 203 M335 93 462 225"/>
+    <path d="M335 115 462 159 M335 115 462 181 M335 115 462 203 M335 115 462 225"/>
+    <path d="M335 137 462 159 M335 137 462 181 M335 137 462 203 M335 137 462 225"/>
+    <path d="M335 159 462 159 M335 159 462 181 M335 159 462 203 M335 159 462 225"/>
+    <path d="M335 181 462 159 M335 181 462 181 M335 181 462 203 M335 181 462 225"/>
+  </g>
+  <use xlink:href="#fusion" x="205" y="111"/>
+  <use xlink:href="#encoder" x="335" y="137"/>
+  <!-- Embedded protein sequence and parallel 1-D convolution windows. -->
+  <g transform="translate(55 208) skewY(-15)">
+    <path d="M0 0 13 9 V153 L0 144 Z M13 9 H71 L58 0 H0 M71 9 V153 H13" fill="#111"/>
+    <rect width="58" height="144" fill="#0b0b0b"/>
+    <path stroke="#bdbdb8" stroke-width="1.2" d="M0 12H58M0 24H58M0 36H58M0 48H58M0 60H58M0 72H58M0 84H58M0 96H58M0 108H58M0 120H58M0 132H58"/>
+    <path stroke="#838380" stroke-width="1" d="M8 0V144 M15 0V144 M22 0V144 M29 0V144 M36 0V144 M43 0V144 M50 0V144"/>
+  </g>
+  <g stroke="#a2a29e" stroke-width="1.15">
+    <path d="M126 198 166 232 M126 271 166 232 M126 271 166 289 M126 343 166 289 M126 343 166 346 M126 271 166 346"/>
+    <path d="M284 207 335 262 M284 207 335 284 M284 207 335 306 M284 264 335 284 M284 264 335 306 M284 264 335 328 M284 321 335 306 M284 321 335 328 M284 321 335 350"/>
+    <path d="M335 262 462 225 M335 262 462 247 M335 262 462 269 M335 262 462 291"/>
+    <path d="M335 284 462 225 M335 284 462 247 M335 284 462 269 M335 284 462 291"/>
+    <path d="M335 306 462 225 M335 306 462 247 M335 306 462 269 M335 306 462 291"/>
+    <path d="M335 328 462 225 M335 328 462 247 M335 328 462 269 M335 328 462 291"/>
+    <path d="M335 350 462 225 M335 350 462 247 M335 350 462 269 M335 350 462 291"/>
+  </g>
+  <g transform="translate(166 223)">
+    <use xlink:href="#bank"/><use xlink:href="#bank" y="57"/><use xlink:href="#bank" y="114"/>
+    <g transform="skewY(-13)" fill="#efefec" fill-opacity=".11">
+      <rect x="36" width="27" height="18"/><rect x="18" y="57" width="63" height="18"/><rect y="114" width="99" height="18"/>
+    </g>
+  </g>
+  <use xlink:href="#encoder" x="335" y="306"/>
+  <!-- Concatenation and shared binary prediction head. -->
+  <g stroke="#a3a3a0" stroke-width="1.08">
+    <path d="M462 159 552 193 M462 159 552 237 M462 159 552 281 M462 181 552 215 M462 181 552 259 M462 203 552 193 M462 203 552 237 M462 203 552 281 M462 225 552 215 M462 225 552 259 M462 247 552 193 M462 247 552 237 M462 247 552 281 M462 269 552 215 M462 269 552 259 M462 291 552 193 M462 291 552 237 M462 291 552 281"/>
+    <path d="M552 193 635 253 M552 215 635 253 M552 237 635 253 M552 259 635 253 M552 281 635 253"/>
+  </g>
+  <use xlink:href="#fusion" x="462" y="225"/>
+  <use xlink:href="#encoder" x="552" y="237"/>
+  <circle cx="635" cy="253" r="12" fill="#0b0b0b"/><circle cx="635" cy="253" r="7"/>
+</svg>
